@@ -1,0 +1,20 @@
+---
+import type { Entrada } from "../data/cv";
+type Props = Entrada & { columnas?: boolean };
+const { titulo, detalle, texto, puntos, tecnologias, columnas } = Astro.props;
+---
+<article data-fila class="grid gap-x-12 gap-y-2 border-t border-linea py-6.5 md:grid-cols-[4fr_8fr] print:grid-cols-[48mm_1fr] print:gap-x-[5mm] print:gap-y-0 print:break-inside-avoid print:py-[3.5pt]">
+  <div>
+    <h3 class="text-[clamp(1.3rem,1.9vw,1.55rem)] leading-[1.25] print:text-[9.5pt]">{titulo}</h3>
+    <p class="mt-1 text-base text-tinta-2 print:mt-[1pt] print:text-[8.5pt]">{detalle}</p>
+  </div>
+  <div>
+    {texto && <p class="max-w-[42em] print:max-w-none">{texto}</p>}
+    {puntos && (
+      <ul class:list={["max-w-[42em] list-disc pl-[1.1em] marker:text-azul print:max-w-none", columnas && "columns-2xs gap-x-10 print:columns-2"]}>
+        {puntos.map((p) => <li class="break-inside-avoid py-1 print:py-0">{p}</li>)}
+      </ul>
+    )}
+    {tecnologias && <p class="mt-2.5 text-base font-semibold print:mt-[1pt] print:text-[8.5pt]">{tecnologias}</p>}
+  </div>
+</article>

@@ -1,0 +1,119 @@
+---
+import { persona } from "../data/cv";
+const [nombre, ...apellidos] = persona.nombre.split(" ");
+const pagos = [["ago", 640], ["sep", 710], ["oct", 690], ["nov", 720], ["ahora", 680]] as const;
+const controles = [["Firma", "es la del mandato"], ["País", "Japón está permitido"], ["Importe", "680 € de 1500 €"], ["Presupuesto", "quedan 3000 €"]];
+const sinProtocolo = (u: string) => u.replace(/^https:\/\/(www\.)?|\/$/g, "");
+---
+<header id="viaje" class="sobre-oscuro relative bg-noche text-white print:bg-transparent print:text-black">
+  <div class="absolute inset-0 print:hidden">
+    <div id="escena" class="sticky top-0 h-svh overflow-hidden">
+      <canvas id="globo" aria-hidden="true" class="absolute inset-0 size-full cursor-grab touch-pan-y active:cursor-grabbing"></canvas>
+      <div id="ciudades"></div>
+    </div>
+  </div>
+
+  <div class="paso portada">
+    <div class="marco">
+      <h1 data-nombre aria-label={persona.nombre}>{[nombre, ...apellidos].map((p) => <span class="nombre-linea" aria-hidden="true">{p} </span>)}</h1>
+      <p class="hidden print:mt-[3pt] print:block">{[persona.email, ...[persona.github, persona.linkedin, String(Astro.site)].map(sinProtocolo)].join(", ")}</p>
+      <p data-entra class="intro mt-3.5 max-w-[36rem] text-[1.06rem] leading-[1.42] md:mt-6 md:max-w-[29rem] md:text-[clamp(1.12rem,1.5vw,1.28rem)] md:leading-normal print:mt-[4pt] print:max-w-none print:text-[9.5pt]">{persona.intro}</p>
+      <div data-entra class="acciones mt-4.5 flex flex-wrap gap-3 md:mt-7 print:hidden">
+        <a class="btn btn-claro" href={`mailto:${persona.email}`}>Escribirme</a>
+        <button class="btn" type="button" id="pdf">Guardar CV en PDF</button>
+      </div>
+      <p data-entra class="mt-7 hidden max-w-[25rem] text-base text-[#B9C8EE] md:block print:hidden">Gira el globo o pulsa una ciudad para enviarle un pago. El día y la noche son los de este momento.</p>
+    </div>
+  </div>
+
+  <div class="paso"><div class="marco">
+    <h2>Firmas hasta dónde puede llegar</h2>
+    <p class="texto">Sigue un pago simulado de Madrid a Tokio, como los que estudio en mi TFM. Todo empieza con un mandato para el agente.</p>
+    <div class="hoja">
+      <dl><dt>Puede pagar en</dt><dd>Reino Unido, Japón</dd><dt>Máximo por pago</dt><dd>1500 €</dd><dt>Presupuesto del mes</dt><dd>3000 €</dd></dl>
+      <p class="firma"><b>Firmado</b> <span data-firma></span></p>
+    </div>
+  </div></div>
+
+  <div class="paso"><div class="marco">
+    <h2>El agente propone un pago en Tokio</h2>
+    <p class="texto">Allí son las <span data-tokio></span>. Ha llegado la factura de una traducción, 680 €, y el agente quiere pagarla sin esperar a que tú estés delante.</p>
+  </div></div>
+
+  <div class="paso"><div class="marco">
+    <h2>Antes de salir, cuatro comprobaciones</h2>
+    <p class="texto">Si una falla, el dinero no se mueve.</p>
+    <ul class="hoja">
+      {controles.map(([t, d]) => (
+        <li class="grid grid-cols-[26px_auto_1fr] items-center gap-x-2 border-linea py-1.75 not-first:border-t">
+          <svg data-tic viewBox="0 0 20 20" aria-hidden="true" class="size-5 fill-none stroke-bien stroke-3 [stroke-linecap:round] [stroke-linejoin:round]"><path pathLength="1" d="M3 10.5l5 5L17 5" /></svg>
+          <b>{t}</b><span class="text-right text-tinta-2">{d}</span>
+        </li>
+      ))}
+    </ul>
+  </div></div>
+
+  <div class="paso"><div class="marco">
+    <h2>¿Es un pago normal?</h2>
+    <p class="texto">El importe se compara con lo que sueles pagar a ese proveedor. Si se sale de lo habitual, queda retenido hasta que lo revises.</p>
+    <div class="hoja" role="img" aria-label="Pagos anteriores a Tokio: 640, 710, 690 y 720 euros. El de ahora es de 680 euros, dentro de lo habitual.">
+      <div class="grid h-32 grid-cols-5 items-end gap-5 text-center text-[.85rem] font-medium text-tinta-2">
+        {pagos.map(([mes, v]) => (
+          <div class:list={[mes === "ahora" && "font-bold text-tinta"]}>
+            {v}<div data-columna class:list={["mt-1 mb-1 origin-bottom rounded-[3px]", mes === "ahora" ? "bg-azul" : "bg-[#C3D1E3]"]} style={`height:${v * 0.108}px`}></div>{mes}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div></div>
+
+  <div class="paso"><div class="marco">
+    <h2>Llega, y queda constancia</h2>
+    <p class="texto">El recibo guarda la firma del mandato que lo autorizó. Siempre se puede comprobar quién dio permiso.</p>
+    <div class="hoja">
+      <p class="mb-3 text-[2.4rem] leading-[1.1] font-bold tracking-[-.02em] tabular-nums [font-stretch:108%]"><span data-total>680</span> €</p>
+      <dl><dt>Pagado en</dt><dd>Tokio, <span data-tokio></span></dd><dt>Queda del presupuesto</dt><dd>2320 €</dd></dl>
+      <p class="firma"><b>Autorizado con</b> <span data-firma></span></p>
+    </div>
+    <div class="mt-6.5 flex flex-wrap gap-3"><a class="btn btn-claro" href="#tfm">Intenta saltarte el control</a><a class="btn" href="#experiencia">Ver mi experiencia</a></div>
+  </div></div>
+</header>
+
+<style>
+  @reference "../styles/global.css";
+  .paso { @apply pointer-events-none relative flex min-h-[135svh] items-end pb-[22svh] md:min-h-[125vh] md:items-center md:pb-0 print:hidden; }
+  .paso .marco { @apply max-w-none rounded-t-[14px] bg-noche py-5.5 md:max-w-[1160px] md:bg-transparent md:py-0; }
+  .paso .marco > * { @apply pointer-events-auto max-w-[36rem] md:max-w-[27rem]; }
+  .portada { @apply min-h-svh items-start pt-18.5 pb-0 md:min-h-svh md:items-center md:pt-0 print:block print:min-h-0 print:p-0; }
+  .portada .marco { @apply bg-transparent py-0; }
+  h1 { font-size: clamp(2.6rem, 13.2vw, 4.6rem); line-height: 0.96; }
+  .nombre-linea { display: block; }
+  .paso h2 { font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.06; }
+  .texto { @apply mt-2.5 text-[1.05rem] leading-normal text-[#D5DFF7] md:mt-4 md:text-[1.12rem]; }
+  .hoja { @apply mt-4 rounded-[10px] bg-white px-4 py-3.5 text-base text-tinta md:mt-6 md:px-5 md:py-4.5; }
+  .hoja dl { @apply grid grid-cols-[auto_1fr] gap-x-4.5 gap-y-1.75; }
+  .hoja dt { @apply text-tinta-2; }
+  .hoja dd { @apply text-right font-semibold tabular-nums; }
+  .firma { @apply mt-3 border-t border-linea pt-3 wrap-anywhere text-tinta-2; }
+  .firma b { @apply text-bien; }
+  @media (min-width: 821px) { h1 { font-size: clamp(3rem, 6.9vw, 6.2rem); } }
+  @media print { h1 { font-size: 22pt; } .nombre-linea { display: inline; } .portada .marco > * { max-width: none; } }
+
+  /* Etiquetas de las ciudades: se crean en globo.ts */
+  #ciudades :global(.ciudad) {
+    @apply invisible absolute top-0 left-0 cursor-pointer text-left text-[.85rem] leading-tight whitespace-nowrap text-white md:text-[.95rem];
+    text-shadow: 0 0 3px #061038, 0 0 8px #061038, 0 1px 14px #061038;
+  }
+  #ciudades :global(.ciudad:disabled) { cursor: default; }
+  #ciudades :global(.ciudad i) { @apply absolute -top-1.25 -left-1.25 size-2.5 rounded-full bg-white outline-2 outline-noche; }
+  #ciudades :global(.ciudad i::after) { content: ""; position: absolute; inset: -30px; border-radius: 50%; border: 2px solid #fff; opacity: 0; }
+  #ciudades :global(.ciudad.llama i::after) { animation: onda 1.8s ease-out infinite; }
+  #ciudades :global(.ciudad > span) { @apply absolute top-0 left-0 rounded-md px-2.5 py-1 tabular-nums; transform: translate(var(--dx), var(--dy)); }
+  #ciudades :global(.ciudad b) { @apply block font-[650]; }
+  #ciudades :global(.ciudad:hover:not(:disabled) b) { text-decoration: underline; text-underline-offset: 0.2em; }
+  #ciudades :global(.ciudad.origen) { @apply pointer-events-none; }
+  #ciudades :global(.ciudad.origen b) { font-size: 1.12em; }
+  #ciudades :global(.ciudad.pagada > span) { @apply bg-white text-tinta; text-shadow: none; }
+  @keyframes onda { from { transform: scale(0.15); opacity: 0.95; } to { transform: scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #ciudades :global(.ciudad.llama i::after) { animation: none; opacity: 0.6; } }
+</style>

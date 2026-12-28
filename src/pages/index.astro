@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import Barra from "../components/Barra.astro";
+import Viaje from "../components/Viaje.astro";
+import Seccion from "../components/Seccion.astro";
+import Fila from "../components/Fila.astro";
+import Tecnologias from "../components/Tecnologias.astro";
+import Demo from "../components/Demo.astro";
+import Contacto from "../components/Contacto.astro";
+import { experiencia, proyectos, formacion } from "../data/cv";
+---
+<Base>
+  <Barra />
+  <Viaje />
+  <main>
+    <Seccion id="experiencia" titulo="Experiencia">{experiencia.map((e) => <Fila {...e} />)}</Seccion>
+    <Tecnologias />
+    <Seccion id="proyectos" titulo="Proyectos">{proyectos.map((e) => <Fila {...e} />)}</Seccion>
+    <Demo />
+    <Seccion id="formacion" titulo="Formación">{formacion.map((e) => <Fila {...e} columnas />)}</Seccion>
+  </main>
+  <Contacto />
+</Base>
+<script>
+  import "../scripts/mandato";
+  import "../scripts/animaciones";
+</script>

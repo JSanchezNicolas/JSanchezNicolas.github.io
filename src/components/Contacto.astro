@@ -1,0 +1,14 @@
+---
+import { persona } from "../data/cv";
+---
+<footer id="contacto" class="sobre-oscuro bg-noche py-[clamp(56px,7.5vw,96px)] text-white print:hidden">
+  <div class="marco">
+    <h2 data-titulo class="max-w-[14em]">¿Trabajas en pagos o en agentes de IA?</h2>
+    <p class="mt-4 max-w-[40em] text-[1.12rem] text-[#C9D5EA]">Me interesa hablar de cómo dar autonomía a un agente sin perder el control del dinero.</p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <a class="btn btn-claro" href={`mailto:${persona.email}`}>{persona.email}</a>
+      <a class="btn" href={persona.github}>GitHub</a>
+      <a class="btn" href={persona.linkedin}>LinkedIn</a>
+    </div>
+  </div>
+</footer>

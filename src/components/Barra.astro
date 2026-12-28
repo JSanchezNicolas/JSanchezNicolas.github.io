@@ -1,0 +1,8 @@
+---
+const enlaces = [["experiencia", "Experiencia"], ["tecnologias", "Tecnologías"], ["proyectos", "Proyectos"], ["tfm", "TFM"], ["contacto", "Contacto"]];
+---
+<nav id="barra" aria-label="Principal" class="group fixed inset-x-0 top-0 z-10 bg-linear-to-b from-noche/90 to-transparent text-white data-claro:bg-white data-claro:bg-none data-claro:text-tinta data-claro:shadow-[0_1px_0_var(--color-linea)] print:hidden">
+  <div class="marco flex justify-between gap-x-1.5 py-2 text-[clamp(.72rem,3.45vw,1rem)] md:justify-end md:gap-x-7 md:py-3.5">
+    {enlaces.map(([id, t]) => <a href={`#${id}`} class="py-2 underline-offset-4 hover:underline">{t}</a>)}
+  </div>
+</nav>

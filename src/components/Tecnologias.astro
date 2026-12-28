@@ -1,0 +1,19 @@
+---
+import { tecnologias } from "../data/cv";
+const celda = "border-white/30 print:border-t print:border-linea print:py-[2pt]";
+---
+<section id="tecnologias" class="sobre-oscuro bg-azul py-[clamp(56px,7.5vw,96px)] text-white print:bg-transparent print:pt-[8pt] print:pb-0 print:text-black">
+  <div class="marco">
+    <h2 data-titulo>Tecnologías</h2>
+    <dl class="mt-9 grid md:grid-cols-[4fr_8fr] print:mt-[4pt] print:grid-cols-[53mm_1fr]">
+      {tecnologias.map(({ area, donde, lista }) => (
+        <>
+          <dt class:list={[celda, "border-t pt-6 pb-1.5 text-[1.1rem] font-[650] md:py-6 md:pr-12 print:text-[9.5pt]"]}>
+            {area}<small class="block text-base font-normal text-[#D6E1FF] print:hidden">{donde}</small>
+          </dt>
+          <dd data-palabras class:list={[celda, "pb-6 text-[clamp(1.35rem,2.7vw,2.15rem)] leading-[1.22] font-semibold tracking-[-.015em] text-balance [font-stretch:104%] md:border-t md:py-6 print:text-[9.5pt] print:font-normal print:tracking-normal print:[font-stretch:100%]"]}>{lista}</dd>
+        </>
+      ))}
+    </dl>
+  </div>
+</section>

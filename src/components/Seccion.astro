@@ -1,0 +1,10 @@
+---
+interface Props { id: string; titulo: string; alterna?: boolean }
+const { id, titulo, alterna } = Astro.props;
+---
+<section id={id} class:list={["py-[clamp(56px,7.5vw,96px)] print:bg-transparent print:pt-[8pt] print:pb-0", alterna && "bg-papel"]}>
+  <div class="marco">
+    <h2 data-titulo>{titulo}</h2>
+    <div class="mt-9 print:mt-[4pt]"><slot /></div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import "../styles/global.css";
+import { persona } from "../data/cv";
+const titulo = `${persona.nombre} · ${persona.puesto}`;
+const icono = `data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='#1646C8'/><path d='M6 20Q15 5 26 14' fill='none' stroke='#fff' stroke-width='3' stroke-linecap='round'/></svg>")}`;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content="Ingeniero de software en Indra con Java, y estudiante del Máster en Inteligencia Artificial de UNIR. Trabajo en agentes de IA que pagan con permisos verificables." />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content="Java, Spring Boot e inteligencia artificial para pagos. Portfolio y currículum." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.site} />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" href={icono} />
+    <meta name="theme-color" content="#08123c" />
+  </head>
+  <body><slot /></body>
+</html>

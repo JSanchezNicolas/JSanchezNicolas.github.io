@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Archivo, de Omnibus-Type, con licencia SIL Open Font License 1.1 */
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-noche: #08123c;
+  --color-tinta: #0e1a33;
+  --color-tinta-2: #4a5872;
+  --color-linea: #d3dbe6;
+  --color-papel: #f4f7fb;
+  --color-azul: #1646c8;
+  --color-bien: #0b6b50;
+  --color-aviso: #8a5200;
+  --color-mal: #b3261e;
+  --breakpoint-md: 821px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-[1.0625rem] leading-[1.6] text-tinta; }
+  h1, h2 { font-weight: 650; font-stretch: 108%; letter-spacing: -0.022em; text-wrap: balance; }
+  h3 { font-weight: 650; text-wrap: balance; }
+  h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.04; }
+  :focus-visible { outline: 3px solid var(--color-azul); outline-offset: 3px; border-radius: 4px; }
+  .sobre-oscuro :focus-visible { outline-color: #fff; }
+  section[id], footer[id] { scroll-margin-top: 52px; }
+}
+
+@utility marco {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+  @media print { padding: 0; max-width: none; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-block cursor-pointer rounded-md border-[1.5px] border-current px-4 py-3 text-base font-semibold leading-tight no-underline md:px-5 md:py-3.5;
+    &:hover { background: rgb(127 150 200 / 0.18); }
+    &:disabled { opacity: 0.45; cursor: default; }
+  }
+  .btn-claro { @apply border-white bg-white text-tinta; &:hover { background: #dce7ff; } }
+}
+
+/* Las animaciones dejan estilos en línea: al imprimir se anulan para que salga el CV completo */
+@media print {
+  @page { margin: 12mm 15mm; }
+  body { font-size: 9pt; line-height: 1.38; color: #000; }
+  main *, header * { opacity: 1 !important; transform: none !important; translate: none !important; visibility: visible !important; }
+  h2 { font-size: 12.5pt; }
+}
