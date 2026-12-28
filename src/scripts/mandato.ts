@@ -80,7 +80,6 @@ async function empieza() {
 
 $("manipular").onclick = () => { mandato.limite = 5000; pintaPagos(); pintaMandato(); };
 $("reiniciar").onclick = empieza;
-$("pdf").onclick = () => print();
 
 if (window.crypto?.subtle) empieza();
 else {

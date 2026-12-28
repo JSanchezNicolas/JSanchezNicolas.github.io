@@ -1,0 +1,89 @@
+---
+import "../styles/global.css";
+import { persona, experiencia, pdf } from "../data/cv";
+const sin = (u: string) => u.replace(/^https:\/\/(www\.)?|\/$/g, "");
+const web = String(Astro.site);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`CV de ${persona.nombre}`}</title>
+    <meta name="author" content={persona.nombre} />
+    <meta name="description" content={pdf.titular} />
+  </head>
+  <body>
+    <main class="hoja">
+      <header>
+        <h1>{persona.nombre}</h1>
+        <p class="titular">{pdf.titular}</p>
+        <ul class="contacto">
+          <li><a href={`mailto:${persona.email}`}>{persona.email}</a></li>
+          <li><a href={persona.linkedin}>{sin(persona.linkedin)}</a></li>
+          <li><a href={persona.github}>{sin(persona.github)}</a></li>
+          <li><a href={web}>{sin(web)}</a></li>
+        </ul>
+      </header>
+
+      <section><h2>Perfil</h2><p>{pdf.perfil}</p></section>
+
+      <section>
+        <h2>Experiencia</h2>
+        <article>
+          <div class="cab"><h3>{pdf.empresa.puesto}, <span>{pdf.empresa.lugar}</span></h3><p class="fecha">{pdf.empresa.fechas}</p></div>
+          <ul class="puntos">{experiencia[0].puntos!.map((p) => <li>{p}</li>)}</ul>
+        </article>
+      </section>
+
+      <section>
+        <h2>Competencias técnicas</h2>
+        <dl>{pdf.competencias.map(([a, b]) => <><dt>{a}</dt><dd>{b}</dd></>)}</dl>
+      </section>
+
+      <section>
+        <h2>Proyectos</h2>
+        {pdf.proyectos.map((p) => (
+          <article>
+            <div class="cab"><h3>{p.titulo}, <span>{p.contexto}</span></h3><p class="fecha">{p.fechas}</p></div>
+            <p>{p.texto}</p><p class="tec">{p.tecnologias}</p>
+          </article>
+        ))}
+      </section>
+
+      <section>
+        <h2>Formación</h2>
+        {pdf.formacion.map((f) => (
+          <article>
+            <div class="cab"><h3>{f.titulo}, <span>{f.lugar}</span></h3><p class="fecha">{f.fechas}</p></div>
+            {f.texto && <p>{f.texto}</p>}
+          </article>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @page { size: A4; margin: 0; }
+  body { background: #e6ebf3; font-size: 10pt; line-height: 1.42; }
+  .hoja { width: 210mm; max-width: 100%; min-height: 297mm; margin: 24px auto; padding: 14mm 17mm 8mm; background: #fff; color: #1b2538; }
+  .hoja a { text-decoration: none; }
+  .hoja h1 { font-size: 27pt; line-height: 1; font-weight: 700; color: var(--color-tinta); }
+  .hoja .titular { margin-top: 2.2mm; font-size: 12pt; line-height: 1.3; font-weight: 600; color: var(--color-azul); }
+  .hoja .contacto { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3mm; margin-top: 2.5mm; font-size: 9pt; color: var(--color-tinta-2); }
+  .hoja section { margin-top: 5mm; }
+  .hoja h2 { margin-bottom: 2.2mm; padding-bottom: 0.9mm; border-bottom: 0.35mm solid var(--color-tinta); font-size: 12pt; line-height: 1.2; font-weight: 700; letter-spacing: 0; color: var(--color-tinta); }
+  .hoja article + article { margin-top: 2.7mm; }
+  .hoja .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 5mm; }
+  .hoja h3 { font-size: 10.4pt; line-height: 1.35; font-weight: 700; color: var(--color-tinta); }
+  .hoja h3 span { font-weight: 400; }
+  .hoja .fecha { font-size: 9.2pt; color: var(--color-tinta-2); font-variant-numeric: tabular-nums; }
+  .hoja .puntos { margin-top: 0.8mm; padding-left: 4.2mm; list-style: disc; }
+  .hoja .puntos ::marker { color: var(--color-azul); }
+  .hoja .tec { font-size: 9.2pt; color: var(--color-tinta-2); }
+  .hoja dl { display: grid; grid-template-columns: 42mm 1fr; gap: 0.7mm 4mm; }
+  .hoja dt { font-weight: 700; color: var(--color-tinta); }
+  @media (max-width: 700px) { .hoja { margin: 0; padding: 24px 20px; } .hoja dl { grid-template-columns: 1fr; } .hoja dd { margin-bottom: 6px; } }
+  @media print { body { background: #fff; font-size: 10pt; line-height: 1.42; } .hoja { margin: 0; } }
+</style>

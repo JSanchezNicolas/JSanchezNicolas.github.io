@@ -23,6 +23,7 @@ npm run build    # comprueba los tipos y genera dist/
 | Ruta | Contenido |
 |---|---|
 | `src/data/cv.ts` | Textos del currículum: experiencia, tecnologías, proyectos y formación |
+| `src/pages/cv.astro` | CV de una hoja. Para actualizar el PDF: abrir `/cv/`, imprimir en A4 sin márgenes y guardarlo en `public/` |
 | `src/components/` | Secciones de la página |
 | `src/scripts/globo.ts` | Globo y pagos en vuelo |
 | `src/scripts/mandato.ts` | Demostración del mandato firmado |

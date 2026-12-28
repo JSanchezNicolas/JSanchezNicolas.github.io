@@ -20,7 +20,7 @@ export interface Entrada {
 export const experiencia: Entrada[] = [
   {
     titulo: "Ingeniero de software",
-    detalle: "Indra, desde 2025",
+    detalle: "Indra, desde febrero de 2025",
     puntos: [
       "Desarrollo de aplicaciones en Java con Spring Boot.",
       "Análisis y corrección de incidencias, desde localizar la causa hasta entregar el arreglo.",
@@ -103,3 +103,28 @@ export const formacion: Entrada[] = [
     texto: "Programación concurrente y distribuida, ingeniería del software y modelado de sistemas.",
   },
 ];
+
+/** Versión para el CV en PDF (página /cv/): una hoja, solo con lo hecho o en curso. */
+export const pdf = {
+  archivo: "/CV-Jose-Sanchez-Nicolas.pdf",
+  titular: "Ingeniero de software Java, especializándome en IA para pagos",
+  perfil:
+    "Ingeniero de software en Indra, con experiencia en desarrollo Java con Spring Boot y en la resolución de incidencias. Curso el Máster en Inteligencia Artificial de UNIR, con un TFM sobre agentes que pagan de forma autónoma dentro de límites firmados por el usuario.",
+  empresa: { puesto: "Ingeniero de software", lugar: "Indra", fechas: "Febrero de 2025 a la actualidad" },
+  competencias: [
+    ["Desarrollo", "Java, Spring Boot, Angular, SQL, Oracle"],
+    ["Herramientas", "Git, Jenkins, Jira, Maven"],
+    ["Inteligencia artificial", "Python, spaCy, OR-Tools, Jupyter"],
+    ["Fundamentos", "Concurrencia, sistemas distribuidos (RMI), modelado de software"],
+  ],
+  proyectos: [
+    { titulo: "Agente de pagos con mandatos verificables", contexto: "TFM, UNIR", fechas: "En curso, hasta septiembre de 2027", texto: "Agente autónomo que paga dentro de un mandato firmado, con detección de anomalías. Compara raíles bancarios, al estilo de Mastercard Agent Pay, con x402 sobre XRP Ledger.", tecnologias: "Agentes con LLM, x402, XRP Ledger" },
+    { titulo: "Sistema bancario concurrente y distribuido", contexto: "Universidad de Alcalá, en pareja", fechas: "2023", texto: "Simulación de 200 clientes que operan a la vez en cuatro cajeros, con un banco central y un cliente remoto que supervisa y pausa el sistema en tiempo real.", tecnologias: "Java, hilos, locks y conditions, RMI, Swing" },
+    { titulo: "Rutas críticas entre refugios", contexto: "Máster, UNIR", fechas: "En curso, hasta enero de 2027", texto: "Optimización de rutas en cuatro escenarios, con incidencias en la red y reparto con dos vehículos. Compara una heurística voraz con OR\u2011Tools.", tecnologias: "Python, OR-Tools" },
+    { titulo: "Características del discurso de odio", contexto: "Máster, UNIR", fechas: "Diciembre de 2026", texto: "Caracterización de noticias y comentarios de prensa digital para buscar rasgos lingüísticos que distingan los mensajes de odio.", tecnologias: "Python, spaCy" },
+  ],
+  formacion: [
+    { titulo: "Máster Universitario en Inteligencia Artificial", lugar: "UNIR", fechas: "Noviembre de 2026 a septiembre de 2027", texto: "Aprendizaje automático, procesamiento del lenguaje natural, visión artificial, y razonamiento y planificación automática." },
+    { titulo: "Grado en Ingeniería en Sistemas de Información", lugar: "Universidad de Alcalá", fechas: "", texto: "" },
+  ],
+};

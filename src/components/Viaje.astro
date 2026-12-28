@@ -1,5 +1,5 @@
 ---
-import { persona } from "../data/cv";
+import { persona, pdf } from "../data/cv";
 const [nombre, ...apellidos] = persona.nombre.split(" ");
 const pagos = [["ago", 640], ["sep", 710], ["oct", 690], ["nov", 720], ["ahora", 680]] as const;
 const controles = [["Firma", "es la del mandato"], ["País", "Japón está permitido"], ["Importe", "680 € de 1500 €"], ["Presupuesto", "quedan 3000 €"]];
@@ -20,7 +20,7 @@ const sinProtocolo = (u: string) => u.replace(/^https:\/\/(www\.)?|\/$/g, "");
       <p data-entra class="intro mt-3.5 max-w-[36rem] text-[1.06rem] leading-[1.42] md:mt-6 md:max-w-[29rem] md:text-[clamp(1.12rem,1.5vw,1.28rem)] md:leading-normal print:mt-[4pt] print:max-w-none print:text-[9.5pt]">{persona.intro}</p>
       <div data-entra class="acciones mt-4.5 flex flex-wrap gap-3 md:mt-7 print:hidden">
         <a class="btn btn-claro" href={`mailto:${persona.email}`}>Escribirme</a>
-        <button class="btn" type="button" id="pdf">Guardar CV en PDF</button>
+        <a class="btn" href={pdf.archivo} download>Descargar CV</a>
       </div>
       <p data-entra class="mt-7 hidden max-w-[25rem] text-base text-[#B9C8EE] md:block print:hidden">Gira el globo o pulsa una ciudad para enviarle un pago. El día y la noche son los de este momento.</p>
     </div>
